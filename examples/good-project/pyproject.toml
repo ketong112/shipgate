@@ -1,0 +1,5 @@
+[project]
+name = "shipgate-example-good"
+version = "0.2.0"
+description = "Good fixture project for ShipGate."
+requires-python = ">=3.12"
