@@ -40,9 +40,10 @@ INSTRUCTIONS = (
     "Decide SHIP only when the version is found, the changelog has an entry "
     "for that exact version, and the tests pass. Otherwise decide NO_SHIP "
     "and list every failing check as a reason. "
-    "Return only a JSON object with keys verdict, version, checks, reasons "
-    "and summary. Each check has keys name, status and detail, where status "
-    "is pass or fail. Do not add prose outside the JSON object."
+    "Answer in one plain sentence first, then include the JSON object "
+    "with keys verdict, version, checks, reasons and summary after the "
+    "sentence. Each check has keys name, status and detail, where status "
+    "is pass or fail."
 )
 
 
@@ -252,7 +253,8 @@ def run_release_check(
         f"Changelog: {changelog_text.splitlines()[0] if changelog_text else 'unknown'}. "
         f"Tests: {tests_text.splitlines()[0] if tests_text else 'unknown'}. "
         "Use read_version, read_changelog and run_tests to confirm the "
-        "evidence, then return the verdict as a JSON object."
+        "evidence, then answer in one plain sentence and include the "
+        "verdict JSON object after the sentence."
     )
     verdict = deterministic
     model_verdict_used = False
@@ -262,7 +264,6 @@ def run_release_check(
         "instructions": INSTRUCTIONS,
         "output_type": ReleaseVerdict,
         "tools": [read_version, read_changelog, run_tests, save_report],
-        "forced_tools": ["read_version", "read_changelog", "run_tests"],
         "session_id": session_id,
         "config_path": config_path,
     }

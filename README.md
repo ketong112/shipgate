@@ -122,8 +122,21 @@ anything.
   echo run. ShipGate answers that by gathering evidence with the
   tool functions directly and by routing the report write through
   the same approval callback explicitly, so the gate is still
-  exercised in every run. The real model run is pending and must
-  confirm that the model calls the tools and the write on its own.
+  exercised in every run. The real model runs in `REAL_RUN_LOG.md`
+  confirm the model calls the tools and returns the typed verdict
+  on its own.
+- A real SDK bug in OpenMinion 0.1.25: when the agent answer is a
+  bare JSON object, the closure judge copies it into `final_answer`
+  as a string, and the OpenRouter adapter JSON-decodes any string
+  starting with `{` into a dict, so `ClosureJudgment` validation
+  fails and the turn is marked unverified. The prompt side fix is
+  to answer in one plain sentence first and put the JSON object
+  after the sentence. The full root cause is in `DEBUG.md`.
+- The SDK's httpx client breaks on the inherited `NO_PROXY` list
+  when it holds bracketed IPv6 entries such as `[::1]`, failing
+  with `InvalidURL: Invalid port: ':1]'` before any request is
+  sent. Setting `NO_PROXY` to `localhost,127.0.0.1` for the run
+  fixes it.
 - The `@tool` decorator signature is not obvious from the docs
   alone. Scope must be declared explicitly on every tool: a bare
   `@tool` is not a reliable way to ask for confirmation, and the
@@ -145,9 +158,8 @@ anything.
 
 ## What is still pending
 
-- A real model run against both fixture projects, using the free
-  super-vl model. The echo runs in `ECHO_RUN_LOG.md` prove the
-  wiring only.
 - A short demo video, 1 to 5 minutes, showing the real model run.
+  The real runs are done and logged in `REAL_RUN_LOG.md`; the
+  video is being rendered from that transcript.
 - The DoraHacks submission repository URL, which is still
   unpublished. Nothing has been submitted anywhere.
