@@ -158,8 +158,8 @@ anything.
 
 ## What is still pending
 
-- A short demo video, 1 to 5 minutes, showing the real model run.
-  The real runs are done and logged in `REAL_RUN_LOG.md`; the
-  video is being rendered from that transcript.
 - The DoraHacks submission repository URL, which is still
   unpublished. Nothing has been submitted anywhere.
+
+The demo video is done: `demo/shipgate-demo.mp4`, 180 seconds,
+1280x720, rendered from the verbatim real run transcript.
