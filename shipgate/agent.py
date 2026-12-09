@@ -121,6 +121,34 @@ def decide_verdict(
     )
 
 
+def clean_model_check_details(verdict: ReleaseVerdict) -> ReleaseVerdict:
+    """Strip tool output prefixes the model copies into check details.
+
+    The model sees tool output lines such as "version: 0.2.0" and
+    copies them verbatim into a check detail, so the report reads
+    "version: pass (version: 0.2.0)". The report already prints the
+    check name, so a leading "<name>:" prefix is redundant. Strip it,
+    repeatedly since the model sometimes doubles it, and keep the rest.
+    Details without the prefix are left untouched.
+    """
+    cleaned: list[CheckResult] = []
+    for check in verdict.checks:
+        detail = check.detail.strip()
+        prefix = f"{check.name.strip().lower()}:"
+        while detail.lower().startswith(prefix):
+            detail = detail[len(prefix):].strip()
+        cleaned.append(
+            CheckResult(name=check.name, status=check.status, detail=detail)
+        )
+    return ReleaseVerdict(
+        verdict=verdict.verdict,
+        version=verdict.version,
+        checks=cleaned,
+        reasons=verdict.reasons,
+        summary=verdict.summary,
+    )
+
+
 def render_report(verdict: ReleaseVerdict) -> str:
     """Render the verdict as a markdown release report."""
     lines = [
@@ -282,7 +310,7 @@ def run_release_check(
             if result.thread_id:
                 print(f"Run paused on thread {result.thread_id}; no resume attempted.")
             if isinstance(result.output, ReleaseVerdict):
-                verdict = result.output
+                verdict = clean_model_check_details(result.output)
                 model_verdict_used = True
     except AgentOutputValidationError as exc:
         agent_error = f"AgentOutputValidationError: {exc}"

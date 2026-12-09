@@ -158,8 +158,9 @@ anything.
 
 ## What is still pending
 
-- The DoraHacks submission repository URL, which is still
-  unpublished. Nothing has been submitted anywhere.
+- Judging. ShipGate was submitted to DoraHacks for Cortensor
+  Hackathon 5 on 9 December 2026 as Build 53750, status Under
+  Review: https://dorahacks.io/build/53750
 
 The demo video is done: `demo/shipgate-demo.mp4`, 180 seconds,
 1280x720, rendered from the verbatim real run transcript.

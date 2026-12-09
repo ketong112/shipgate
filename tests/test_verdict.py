@@ -1,6 +1,7 @@
 """Unit tests for the deterministic verdict rules."""
 
-from shipgate.agent import decide_verdict
+from shipgate.agent import clean_model_check_details, decide_verdict
+from shipgate.models import CheckResult, ReleaseVerdict
 
 
 def test_ship_when_all_checks_pass():
@@ -41,3 +42,33 @@ def test_no_ship_when_version_missing():
     assert verdict.verdict == "NO_SHIP"
     assert verdict.version == "unknown"
     assert len(verdict.reasons) == 3
+
+
+def test_model_check_detail_prefix_stripped():
+    verdict = ReleaseVerdict(
+        verdict="SHIP",
+        version="0.2.0",
+        checks=[
+            CheckResult(name="version", status="pass", detail="Version: version: 0.2.0"),
+            CheckResult(name="tests", status="pass", detail="tests: 3 passed, 0 failed"),
+        ],
+        reasons=[],
+        summary="Ready.",
+    )
+    cleaned = clean_model_check_details(verdict)
+    assert cleaned.checks[0].detail == "0.2.0"
+    assert cleaned.checks[1].detail == "3 passed, 0 failed"
+
+
+def test_model_check_detail_without_prefix_untouched():
+    verdict = ReleaseVerdict(
+        verdict="SHIP",
+        version="0.2.0",
+        checks=[
+            CheckResult(name="version", status="pass", detail="version 0.2.0 found"),
+        ],
+        reasons=[],
+        summary="Ready.",
+    )
+    cleaned = clean_model_check_details(verdict)
+    assert cleaned.checks[0].detail == "version 0.2.0 found"

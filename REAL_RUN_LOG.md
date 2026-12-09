@@ -38,9 +38,12 @@ Report saved: examples/good-project/RELEASE_REPORT.md
 The report write went through the interactive approval prompt
 ("Allow this exact action? [yes/no]") and was approved. The model
 called the read tools on its own and returned the typed verdict;
-no deterministic fallback was used. One cosmetic wart: the model
-copied tool output text into the check detail fields, so a detail
-reads "Version: version: 0.2.0". The verdict itself is correct.
+no deterministic fallback was used. One cosmetic wart in that run:
+the model copied tool output text into the check detail fields, so
+a detail read "Version: version: 0.2.0". Fixed after this run:
+ShipGate now strips a leading "<check name>:" prefix from model
+verdict details before the report is saved. The verdict itself was
+correct.
 
 ## Run 2: bad fixture
 
